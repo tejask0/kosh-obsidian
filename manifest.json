@@ -1,0 +1,9 @@
+{
+  "id": "kosh",
+  "name": "Kosh",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Manage your Kosh notes from Obsidian: share by link, publish to your blog, open version history and sync your vault. Needs a Kosh account.",
+  "author": "Kosh",
+  "isDesktopOnly": false
+}
