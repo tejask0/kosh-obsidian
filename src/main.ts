@@ -33,7 +33,7 @@ export default class NotesSyncPlugin extends Plugin {
     this.settings = Object.assign({}, DEFAULTS, await this.loadData());
     this.settings.sync = Object.assign({ cursor: 0, base: {} }, this.settings.sync);
     if (!this.settings.deviceName) {
-      this.settings.deviceName = `${Platform.isMobile ? "Phone" : "Computer"} (${this.app.vault.getName()})`;
+      this.settings.deviceName = `${Platform.isMobile ? "Phone" : "Computer"} (${this.app.vault.getName().trim()})`;
     }
     this.api = new SyncApi(
       () => this.settings.serverUrl,
