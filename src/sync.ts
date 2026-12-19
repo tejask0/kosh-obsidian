@@ -15,6 +15,7 @@ import { ApiError, type Change, type Kind, type SyncApi } from "./api";
 const NOTE_EXT = ["md", "canvas"];
 const FILE_EXT: Record<string, number> = {
   png: 10, jpg: 10, jpeg: 10, gif: 10, webp: 10, pdf: 10, mp4: 25, webm: 25,
+  m4a: 25, docx: 10, xlsx: 10, pptx: 10, xls: 10, json: 10, csv: 10, py: 10, base: 10,
 };
 
 export interface SyncState {
@@ -70,7 +71,7 @@ export class SyncEngine {
 
   private tooBig(file: TFile) {
     const ext = file.extension.toLowerCase();
-    const limitMb = kindOf(file.path) === "note" ? 1 : FILE_EXT[ext];
+    const limitMb = kindOf(file.path) === "note" ? 5 : FILE_EXT[ext];
     return file.stat.size > limitMb * 1024 * 1024;
   }
 
